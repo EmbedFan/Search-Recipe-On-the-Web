@@ -1,0 +1,42 @@
+# Virtual environment (empty except for .gitkeep — recreated by setup.bat)
+.venv/*
+!.venv/.gitkeep
+
+# Secrets / local configuration
+.env
+.env.*
+!.env.example
+
+# Python caches and build artifacts
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Temp / log files
+*.log
+*.tmp
+*.bak
+*~
+.ipynb_checkpoints/
+
+# Runtime recipe output (saved/partial results + manifest belong to the user)
+recipes/
+recipes_test/
+output/
+
+# Tooling / IDE state
+.qwen/
+.vscode/
+.idea/
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local DDGS wheel source (pinned in requirements.txt; rebuild via setup.bat if needed)
+ddgs-install/
