@@ -434,6 +434,20 @@ _core_bad = _Core(
 )
 check("bool: recipe filter rejects", not matches_recipe(_node, _core_bad))
 
+# 12) Project versioning: VERSION file is the single source of truth.
+from recipe import __version__ as project_version
+
+check(
+    "version: matches VERSION file",
+    project_version == (Path(__file__).resolve().parent.parent / "VERSION").read_text(encoding="utf-8").strip(),
+    project_version,
+)
+check(
+    "version: semver shape",
+    bool(__import__("re").fullmatch(r"\d+\.\d+\.\d+", project_version)),
+    project_version,
+)
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} check(s) FAILED:")

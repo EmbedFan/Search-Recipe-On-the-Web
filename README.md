@@ -8,10 +8,50 @@ the recipe from the page's schema.org JSON-LD first, and falls back to an
 OpenRouter LLM only when JSON-LD is missing or incomplete. Without an API key
 the JSON-LD path works on its own.
 
+**Version:** `0.1.1` (see `VERSION` and `CHANGELOG.md`). Check it with
+`recipe_search.py --version` or `recipe_query.py --version`.
+
+## Prerequisites
+
+- **Windows** with Command Prompt (`cmd.exe`) — the project targets
+  `win32` and `setup.bat` is a Windows batch script.
+- **Python 3.12 or newer** on `PATH`, discoverable either via the
+  `py` launcher (`py -3`) or as `python` — `setup.bat` checks both and
+  fails with a clear message if neither is found. Download:
+  <https://www.python.org/downloads/> (tick *"Add python.exe to PATH"*
+  during install if you use `python` directly).
+- **Internet access** — dependencies are downloaded from PyPI during
+  setup, and web searches/page downloads need the network at runtime.
+- **Git** (any recent version) — only if you cloned the repository or
+  want version control; not required to run the tools.
+
+Optional, only for the LLM features (extraction fallback, ingredient
+structuring, collection ranking — everything else works without it):
+
+- An **OpenRouter API key** in the `TESTWSAPIKEY` environment variable
+  (see *Optional: LLM fallback* below).
+
 ## Setup
 
-The project always runs inside a Python virtual environment (`.venv` for
-development). Dependencies are maintained in `requirements.txt`:
+The project always runs inside a Python virtual environment (`.venv`).
+`setup.bat` (committed in this repository) creates or reuses `.venv`,
+upgrades `pip`, installs everything from `requirements.txt`
+(pinned `ddgs==9.16.1`, `openai`, `pydantic`), and verifies the
+installation by importing the packages:
+
+```bat
+setup.bat
+.venv\Scripts\activate
+```
+
+Useful variants:
+
+```bat
+setup.bat --recreate   delete .venv and rebuild it from scratch
+setup.bat --help       show the script's built-in help
+```
+
+Manual equivalent (what `setup.bat` does under the hood):
 
 ```bat
 python -m venv .venv
@@ -85,6 +125,7 @@ method and error where applicable).
 | `--timeout` | 15 | HTTP timeout in seconds |
 | `--proxy` | — | proxy URL, e.g. `socks5h://127.0.0.1:9150` |
 | `--verbose` | off | print AI connection URL + model at startup, every AI request (URL, model, full messages) and token usage per call and in total |
+| `--version` | — | print the project version (`VERSION` file) and exit |
 
 ## Output example
 
@@ -138,6 +179,8 @@ list giving each recipe's name and file name.
 ## Project layout
 
 ```text
+VERSION               project version (semantic versioning; single source of truth)
+CHANGELOG.md          release history (Keep a Changelog format)
 recipe_search.py      CLI entry point (web search + save)
 recipe_query.py       CLI entry point (search the saved collection)
 recipe/

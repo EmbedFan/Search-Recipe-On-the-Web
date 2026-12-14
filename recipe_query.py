@@ -20,6 +20,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
+from recipe import __version__
 from recipe.llm_fallback import OPENROUTER_BASE_URL, load_env_files, resolve_model
 from recipe.llm_fallback import _parse_json_object
 from recipe.schema import Recipe
@@ -214,6 +215,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model", default=None, help="OpenRouter model for natural-language ranking")
     parser.add_argument("--no-llm", action="store_true", help="never call the LLM (keyword search only)")
     parser.add_argument("--verbose", action="store_true", help="print every AI request (URL, model, messages) and token usage; at startup also prints the AI connection URL and model")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}", help="print the project version and exit")
     return parser
 
 

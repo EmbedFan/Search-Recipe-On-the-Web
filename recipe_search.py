@@ -15,6 +15,7 @@ import unicodedata
 from collections import deque
 from datetime import datetime
 
+from recipe import __version__
 from recipe.boolean_query import (
     BooleanQueryError,
     has_operators,
@@ -94,6 +95,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--timeout", type=int, default=15, help="HTTP timeout in seconds (default: 15)")
     parser.add_argument("--proxy", default=None, help="proxy URL for DDGS, e.g. socks5h://127.0.0.1:9150")
     parser.add_argument("--verbose", action="store_true", help="print every AI request (URL, model, messages) and token usage; at startup also prints the AI connection URL and model")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}", help="print the project version and exit")
     return parser
 
 
