@@ -192,7 +192,9 @@ recipe/
   storage.py          slug generation, JSON writing, index.json manifest
 tests/test_offline.py offline parser/storage checks (no network)
 requirements.txt      ddgs, openai, pydantic — kept updated, installed into .venv
+setup.bat             virtual-environment generator (create/reuse .venv, install requirements)
 .env.example          sample .env settings (OPENROUTER_MODEL; key via TESTWSAPIKEY env var)
+LICENSE               MIT license
 ```
 
 ## Tests
